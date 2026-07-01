@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="p-4 rounded-4 border-0 shadow w-75 m-auto mt-5 mb-5 bg-white">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div>
+            <h3 class="fw-bold">Student Management</h3>
+          </div>
+          <button
+            class="btn btn-primary shadow-sm fw-medium"
+            data-bs-toggle="modal"
+            data-bs-target="#addStudentModal"
+          >
+            + Add New Student
+          </button>
+        </div>
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Student Name</th>
+                    <th>Gender</th>
+                    <th>Building</th>
+                    <th>Room</th>
+                    <th>Phone Number</th>
+                    <th>Course</th>
+                    <th class="text-end pe-4">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="result"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="addStudentModal" aria-labelledby="modalLabel">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header bg-info text-white">
+            <h4 class="modal-title fw-bold" id="modalLabel">Create Student</h4>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-5">
+            <form id="studentForm" onsubmit="event.preventDefault()">
+              <div class="row mb-3">
+                <div class="col col-lg-6">
+                  <label for="name" class="form-label fw-semibold fs-5"
+                    >Student Name</label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    class="form-control p-3 fw-medium shadow-sm"
+                    placeholder="Full Name"
+                  />
+                </div>
+                <div class="col col-lg-6">
+                  <label for="gender" class="form-label fw-semibold fs-5"
+                    >Gender</label
+                  >
+                  <select
+                    class="form-select p-3 fw-medium shadow-sm"
+                    id="gender"
+                  >
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col col-lg-6">
+                  <label for="building" class="form-label fw-semibold fs-5"
+                    >Building</label
+                  >
+                  <input
+                    type="text"
+                    id="building"
+                    class="form-control p-3 fw-medium shadow-sm"
+                    placeholder="ETEC-1, ETEC-2,..."
+                  />
+                </div>
+                <div class="col col-lg-6">
+                  <label for="phone" class="form-label fw-semibold fs-5"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="number"
+                    id="phone"
+                    class="form-control p-3 fw-medium shadow-sm"
+                    placeholder="+855"
+                  />
+                </div>
+              </div>
+              <div class="row mb-4">
+                <div class="col col-lg-6">
+                  <label for="room" class="form-label fw-semibold fs-5"
+                    >Room</label
+                  >
+                  <input
+                    type="text"
+                    id="room"
+                    class="form-control p-3 fw-medium shadow-sm"
+                    placeholder="F1-10, F2-10,..."
+                  />
+                </div>
+                <div class="col col-lg-6">
+                  <label for="course" class="form-label fw-semibold fs-5"
+                    >Course</label
+                  >
+                  <input
+                    type="text"
+                    id="course"
+                    class="form-control p-3 fw-medium shadow-sm"
+                    placeholder="..."
+                  />
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="create()"
+                class="btn btn-outline-danger p-2 fw-bold fs-4 w-100 text-center shadow-sm"
+              >
+                Create
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      let Students = [
+        {
+          id: 1,
+          name: "Han Reaksa",
+          gender: "Male",
+          building: "ETEC-4",
+          room: "F2-13",
+          phone: "0991000000",
+          course: "Front-end",
+        },
+        {
+          id: 2,
+          name: "Reaksa Fushiguro",
+          gender: "Male",
+          building: "ETEC-4",
+          room: "F1-10",
+          phone: "0991000010",
+          course: "Back-end",
+        },
+        {
+          id: 3,
+          name: "Reikxa Fushiguro",
+          gender: "Male",
+          building: "ETEC-4",
+          room: "F2-13",
+          phone: "0991000020",
+          course: "Software Dev",
+        },
+      ];
+      function create() {
+        let name = document.getElementById("name").value;
+        let gender = document.getElementById("gender").value;
+        let building = document.getElementById("building").value;
+        let room = document.getElementById("room").value;
+        let phone = document.getElementById("phone").value;
+        let course = document.getElementById("course").value;
+        if (
+          name.trim() === "" ||
+          gender.trim() === "" ||
+          building.trim() === "" ||
+          phone.trim() === "" ||
+          room.trim() === "" ||
+          course.trim() === ""
+        ) {
+          alert("Please fill out all the information!");
+          return;
+        }
+        let newId =
+          Students.length > 0
+            ? Math.max(...Students.map((student) => student.id)) + 1
+            : 1;
+        let student = {
+          id: newId,
+          name: name,
+          gender: gender,
+          building: building,
+          room: room,
+          course: course,
+          phone: phone,
+        };
+        Students.push(student);
+        display();
+        document.getElementById("name").value = "";
+        document.getElementById("gender").value = "Male";
+        document.getElementById("building").value = "";
+        document.getElementById("room").value = "";
+        document.getElementById("course").value = "";
+        document.getElementById("phone").value = "";
+        let modalElement = document.getElementById("addStudentModal");
+        let modalInstance = bootstrap.Modal.getInstance(modalElement);
+        if (modalInstance) {
+          modalInstance.hide();
+        }
+      }
+      function display() {
+        let result = "";
+        Students.forEach(function (student) {
+          let displayId =
+            student.id > 1000 ? student.id.toString().slice(-4) : student.id;
+          result += `
+            <tr>
+              <td class="ps-4 fw-bold">${displayId}</td>
+              <td>${student.name}</td>
+              <td>${student.gender}</td>
+              <td><span class="text-primary fw-medium">${student.building}</span></td>
+              <td>${student.room}</td>
+              <td>${student.phone}</td>
+              <td>${student.course}</td>
+              <td class="text-end pe-4">
+                <button class="btn btn-sm btn-outline-danger fw-bold" onclick="deleteStudent(${student.id})">
+                  Delete
+                </button>
+              </td>
+            </tr>`;
+        });
+        document.getElementById("result").innerHTML = result;
+      }
+      function deleteStudent(id) {
+        Students = Students.filter((student) => student.id !== id);
+        display();
+      }
+      display();
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
